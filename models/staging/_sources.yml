@@ -1,0 +1,15 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Raw tables replicated from the app's Postgres database by the EL tool.
+      In this demo, `dbt seed` stands in for that loader.
+    schema: raw
+    tables:
+      - name: customers
+        description: One row per customer version. A customer can appear more than once after a profile update.
+      - name: orders
+        description: One row per order.
+      - name: payments
+        description: One row per payment. An order can be paid with several payments. Amounts are in cents.

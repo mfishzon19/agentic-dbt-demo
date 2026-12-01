@@ -1,0 +1,21 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: One row per customer, with their completed-order history.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_segment
+        description: Sales segment.
+      - name: first_order_date
+        description: Date of the customer's first completed order. Null if they never completed one.
+      - name: last_order_date
+        description: Date of the customer's most recent completed order. Null if they never completed one.
+      - name: completed_order_count
+        description: Number of completed orders. Returned, pending and cancelled orders are excluded.
+        data_tests:
+          - not_null

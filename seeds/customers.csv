@@ -1,0 +1,17 @@
+id,first_name,last_name,email,segment,country,signup_date,updated_at
+1,Ana,Silva,ana.silva@example.com,SMB,BR,2025-01-14,2025-01-14
+2,Ben,Okafor,ben@okafor-logistics.com,Enterprise,NG,2025-02-03,2025-02-03
+3,Chloe,Martin,chloe.martin@example.fr,smb,FR,2025-02-20,2025-02-20
+4,Dev,Patel,dev.patel@example.in,Mid-Market,IN,2025-03-11,2025-03-11
+5,Eva,Novak,eva.novak@example.cz,SMB,CZ,2025-04-02,2025-04-02
+6,Femi,Adeyemi,femi@adeyemi-group.com,Enterprise,NG,2025-04-28,2025-04-28
+7,Grace,Lee,grace.lee@example.com,mid-market,US,2025-05-15,2025-05-15
+7,Grace,Lee,grace@leeconsulting.io,Mid-Market,US,2025-05-15,2026-02-10
+8,Hugo,Weber,,SMB,DE,2025-06-01,2025-06-01
+9,Ines,Duarte,ines@duarte-energia.pt,Enterprise,PT,2025-06-19,2025-06-19
+10,Jae,Kim,jae.kim@example.kr,SMB,KR,2025-07-07,2025-07-07
+11,Kofi,Mensah,kofi.mensah@example.gh,Mid-Market,GH,2025-08-22,2025-08-22
+12,Lena,Fischer,lena.fischer@example.de,SMB,DE,2025-09-30,2025-09-30
+13,Mateo,Ruiz,mateo@ruiz-retail.mx,Enterprise,MX,2025-10-12,2025-10-12
+14,Nora,Haddad,nora.haddad@example.ae,SMB,AE,2026-01-05,2026-01-05
+15,Omar,Farouk,omar.farouk@example.eg,Mid-Market,EG,2026-03-18,2026-03-18

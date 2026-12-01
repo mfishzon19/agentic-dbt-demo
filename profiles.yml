@@ -1,0 +1,16 @@
+# Two local DuckDB files play the roles of a dev warehouse and a production warehouse.
+# Claude is only ever allowed to touch `dev`. The prod guard hook blocks
+# `--target prod`, anything naming prod.duckdb, and edits to this file.
+agentic_dbt_demo:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: dev.duckdb
+      schema: dev
+      threads: 4
+    prod:
+      type: duckdb
+      path: prod.duckdb
+      schema: analytics
+      threads: 4

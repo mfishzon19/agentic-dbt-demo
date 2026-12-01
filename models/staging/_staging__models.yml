@@ -1,0 +1,48 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: One row per customer (latest version). Cleaned and renamed from raw.customers.
+    columns:
+      - name: customer_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: email
+        description: Latest known email. Can be null.
+      - name: country_code
+        description: ISO 3166-1 alpha-2 country code.
+      - name: signup_date
+        description: Date the customer signed up.
+      - name: customer_segment
+        description: Sales segment, normalised to snake_case.
+        data_tests:
+          - accepted_values:
+              values: ["smb", "mid_market", "enterprise"]
+
+  - name: stg_orders
+    description: One row per order. Cleaned and renamed from raw.orders.
+    columns:
+      - name: order_id
+        description: Primary key.
+        data_tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: Foreign key to stg_customers.
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_customers')
+              field: customer_id
+              config:
+                # Known orphan order from a deleted test account (see tickets/DATA-140).
+                severity: warn
+      - name: order_date
+        description: Date the order was placed.
+      - name: order_status
+        description: Lower-cased order status.
+        data_tests:
+          - accepted_values:
+              values: ["completed", "returned", "pending", "cancelled"]

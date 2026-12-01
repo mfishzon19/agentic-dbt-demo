@@ -1,0 +1,27 @@
+name: agentic_dbt_demo
+version: "1.0.0"
+config-version: 2
+profile: agentic_dbt_demo
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  agentic_dbt_demo:
+    staging:
+      +materialized: view
+    intermediate:
+      +materialized: ephemeral
+    marts:
+      +materialized: table
+
+seeds:
+  agentic_dbt_demo:
+    # Seeds stand in for the EL tool that lands raw app data from Postgres.
+    +schema: raw
+    payments:
+      +column_types:
+        amount_cents: integer
