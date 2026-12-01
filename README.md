@@ -1,29 +1,75 @@
 # Agentic dbt demo
 
-A small, self-contained dbt + DuckDB project for practising two Claude Code workflows:
+A hands-on demo of two ways data teams use Claude Code as an agent on a dbt project:
 
-- **Workflow A** (Alejandro Aboy): requirements → data check → proposed model → skill → hooks.
-- **Workflow B** (David Jayatillake): the agent as a junior engineer, from ticket to PR.
+- **Workflow A, requirements to dbt** (Alejandro Aboy): Claude reads the business
+  requirements, checks the real data through a read-only connection, proposes a data model for
+  you to review, then builds it following your team's standards, while hooks lint and test
+  every change automatically.
+- **Workflow B, the agent as a junior engineer** (David Jayatillake): Claude picks up a ticket
+  ("add a churn flag to the customer model"), writes the change, runs the tests, fixes what
+  fails, and opens a pull request for a human to review and merge.
 
-Everything runs locally. Two DuckDB files stand in for the warehouse: `dev.duckdb` (Claude's
-sandbox) and `prod.duckdb` (production, which Claude must never touch). Miro and Jira are
-replaced by Markdown files so it works with no connectors.
+## What this project does
+
+It's a small, made-up e-commerce company's analytics project, set up so you can run both
+workflows yourself in a few minutes:
+
+- **A warehouse with no setup.** Raw data (customers, orders, payments) lives in CSV files
+  that dbt loads into DuckDB, a database that's just a local file. Two files play two roles:
+  `dev.duckdb` is Claude's sandbox and `prod.duckdb` is production, which Claude must never touch.
+- **A starting dbt project.** Three models with tests, like the existing repo a new team member
+  would join.
+- **Stand-ins for Miro and Jira.** The requirements board and the ticket are files in the repo,
+  so it works without those connectors. Swapping in the real ones is covered at the end.
+- **The Claude Code setup both articles describe:** read-only database access (MCP), a
+  team-standards skill, and hooks that check Claude's work and block production.
+- **A guided walkthrough.** The sections below give the exact prompt to type at each step.
+
+The data has a few problems planted on purpose (duplicates, inconsistent casing, an orphan
+record) so there's something real for Claude to find.
+
+![The requirements board for Workflow A](requirements/miro_board.svg)
+
+*The requirements board Claude works from in Workflow A. Claude reads the text version,
+[`requirements/miro_board_export.md`](requirements/miro_board_export.md).*
 
 > **Not yet run.** These files were written but not executed, so the first run may surface
 > a typo or a lint nit. That's a fair test of the hooks too.
 
-## What's in the box
+## Repo structure
 
-| Path | Plays the role of |
-|---|---|
-| `seeds/*.csv` | Raw app tables in Postgres (customers, orders, payments) |
-| `requirements/miro_board_export.md` | Alejandro's Miro board |
-| `tickets/DATA-142-churn-flag.md` | David's Jira ticket |
-| `.mcp.json` | Read-only warehouse access through an MCP server |
-| `drafts/skills/dbt-standards/SKILL.md` | The team's dbt standards (**draft, review before enabling**) |
-| `.claude/settings.json` + `.claude/hooks/` | The hooks: lint + build after edits, and a prod guard |
-| `models/` | A baseline project: `stg_customers`, `stg_orders`, `dim_customers` |
-| `docs/proposed_model.md` | Where Claude puts the ERD for your review |
+```
+agentic-dbt-demo/
+├── README.md                     this guide
+├── CLAUDE.md                     short project notes Claude reads when it starts
+├── dbt_project.yml               dbt project config
+├── profiles.yml                  DuckDB connections: dev (Claude's sandbox), prod (off limits)
+├── requirements.txt              Python packages: dbt-duckdb, sqlfluff
+├── .mcp.json                     read-only warehouse connection for Claude (MCP server)
+├── .sqlfluff                     SQL lint rules the hook uses
+├── .claude/
+│   ├── settings.json             tells Claude Code when to run the hooks
+│   └── hooks/
+│       ├── block_prod.py         blocks any command or edit that touches prod
+│       └── check_model.py        lints and builds a model right after Claude edits it
+├── drafts/skills/dbt-standards/
+│   └── SKILL.md                  team dbt standards (draft: review, then copy to .claude/skills/)
+├── requirements/
+│   ├── miro_board.svg            picture of the Miro board (shown above)
+│   └── miro_board_export.md      the same board as text: what Claude reads in Workflow A
+├── tickets/
+│   ├── DATA-142-churn-flag.md    the Jira ticket for Workflow B
+│   └── DATA-140-orphan-order.md  background ticket explaining one test warning
+├── seeds/                        raw app data as CSV: customers, orders, payments
+├── macros/
+│   └── generate_schema_name.sql  puts raw data in a schema called "raw"
+├── models/
+│   ├── staging/                  stg_customers, stg_orders, source definitions and tests
+│   └── marts/                    dim_customers and its tests
+└── docs/
+    └── proposed_model.md         where Claude writes its proposed ERD for your review
+```
 
 ## Setup (about 5 minutes, you run these)
 

@@ -6,6 +6,8 @@
 
 Board owner: Finance analytics · Last edited: 2026-11-24
 
+![Board mock-up](miro_board.svg)
+
 ---
 
 ## Frame 1: Goal
